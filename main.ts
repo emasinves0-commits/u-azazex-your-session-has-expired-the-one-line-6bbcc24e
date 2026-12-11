@@ -1,4 +1,4 @@
-// 47 Tabs Behind the Blur: Readable, Untouchable, and the Login Box Is the Only Thing in Focus
+// Due at Midnight: The Essay That Became About You
 //
 // Entry for the make.fun bounty
 // `u-azazex-your-session-has-expired-the-one-line-6bbcc24e`:
@@ -6,27 +6,26 @@
 // as ONE line of at most 199 characters, as funny and as painful as
 // possible.
 //
-// The cruelest second of an expired session is not the login box.
-// It is the moment you can still SEE everything you were working on
-// behind the blur -- every tab, every word -- and touch none of it.
-// This line stages exactly that second: 47 research tabs, still
-// open, readable and untouchable, while the only thing the screen
-// will focus on is the password field. The punchline is the final
-// phrase, where the judge's timing criterion wants it.
+// The cruelest expired session is the one that strikes mid-typing,
+// minutes before a deadline. This line keeps the word count
+// intact -- all 2,000 words survive -- and mutates only the subject:
+// the essay due at midnight is now an essay about the person who
+// lost it, still due at midnight. The punchline is the final
+// phrase, "about you", exactly where the judge's timing criterion
+// wants the sting to land.
 
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The entry: 119 characters, one line, ends on the punchline.
+// The entry: 120 characters, one line, ends on the punchline.
 const ENTRY =
-  "Your 47 research tabs are still open behind the blur — readable, untouchable; the login box is the only thing in focus.";
+  "Your session expired while you were typing. Your 2,000-word essay, due at midnight, is now a 2,000-word essay about you.";
 
 // The gate: UTF-8 text, 1 to 199 characters, not only whitespace.
 const GATE_MIN = 1;
 const GATE_MAX = 199;
 
-// Count Unicode code points, the way the gate counts: the em dash
-// above is one character even though it is three bytes on disk.
+// Count Unicode code points, the way the gate counts.
 function charCount(text: string): number {
   return [...text].length;
 }
